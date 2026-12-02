@@ -13,4 +13,4 @@ This repository hosts the static privacy policy page (`index.html`) published fo
 - **Third-Party Processors**: Google Firebase / Google Play Services, Cloudflare Workers & R2 (CDN asset delivery + token/ban verification over HTTPS), and Open-Meteo (campus weather at fixed coordinates).
 
 ## Recent Updates
-- **2 December 2026**: Updated `index.html` to disclose Google Sign-In (`email`, `display_name`, `uid`), device/app metadata (`android_id`, `installation_id`, OS/hardware, app version), 24-hour request diagnostics, Firebase Analytics, Cloudflare Workers & R2, Open-Meteo, and account/data deletion instructions.
+- **2 December 2026**: Updated `index.html` to disclose Google Sign-In (`email`, `display_name`, `uid`), device/app metadata (`android_id`, `installation_id`, OS/hardware, app version), 24-hour request diagnostics, Firebase Analytics, Cloudflare Workers & R2, Open-Meteo, and account/data deletion instructions; added dedicated `delete-account.html` for Google Play Console Data Safety.
