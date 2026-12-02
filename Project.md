@@ -6,11 +6,11 @@ Dubbodu is an independent campus companion application developed by Team Navishk
 This repository hosts the static privacy policy page (`index.html`) published for the application.
 
 ## Policy Principles & Architecture
-- **Zero Personal User Data**: The app does not collect personal identity information such as names, email addresses, phone numbers, contact lists, or private communications.
 - **On-Device Permissions**: GPS location and orientation/gyroscope motion sensor capabilities are processed in real-time on the device and never transmitted or saved remotely.
-- **Device & Account Identification**: The app securely processes necessary technical device and account identification IDs strictly for session management, app integrity, and abuse prevention. These technical identifiers are never linked to real-world personal identities or user behavior.
-- **No Commercial Tracking or Profiling**: No third-party ad networks, tracking SDKs, or data brokers are integrated.
-- **CDN Asset Delivery**: Campus map data and panoramic images are delivered via Cloudflare CDN over HTTPS.
+- **Google Sign-In & Firebase Authentication**: Collects user email, display name, and Firebase UID for campus access control, authenticated Cloudflare Worker CDN requests, and abuse prevention.
+- **Device Metadata & Diagnostics**: Collects Android ID, Firebase Installation ID, OS/hardware metadata, app version, and 24-hour asset request diagnostics in Cloud Firestore and Firebase Analytics (analytics deferred until consent).
+- **No Ads or Data Selling**: No third-party ad networks, commercial tracking SDKs, or data brokers are integrated.
+- **Third-Party Processors**: Google Firebase / Google Play Services, Cloudflare Workers & R2 (CDN asset delivery + token/ban verification over HTTPS), and Open-Meteo (campus weather at fixed coordinates).
 
 ## Recent Updates
-- **Data Collection Clarification**: Updated `index.html` to clearly and positively communicate the handling of device and account identification IDs for technical security and seamless operation, while firmly emphasizing the strict zero-personal-user-data guarantee.
+- **2 December 2026**: Updated `index.html` to disclose Google Sign-In (`email`, `display_name`, `uid`), device/app metadata (`android_id`, `installation_id`, OS/hardware, app version), 24-hour request diagnostics, Firebase Analytics, Cloudflare Workers & R2, Open-Meteo, and account/data deletion instructions.

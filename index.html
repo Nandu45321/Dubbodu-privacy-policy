@@ -28,7 +28,7 @@
 <main>
 
 <h1>Dubbodu &mdash; Privacy Policy</h1>
-<p class="meta">Effective date: 1 November 2026 &middot; Developer: Team Navishka</p>
+<p class="meta">Effective date: 2 December 2026 &middot; Developer: Team Navishka</p>
 
 <div class="warn">
   <strong>Unofficial app.</strong> Dubbodu is an independent, student-led project by Team Navishka. It is <em>not</em> an official app of IISER Thiruvananthapuram and is not affiliated with or endorsed by the institute.
@@ -38,45 +38,45 @@
   <strong>Accuracy disclaimer.</strong> Information displayed in the app (timetables, mess menus, bus timings, academic calendar, contacts, etc.) is aggregated on a best-effort basis and may not always be accurate or up to date. Use it at your own risk. Always verify with official institute sources for anything important.
 </div>
 
-<h2>Device permissions & local data (never collected)</h2>
-<p>The app uses certain on-device capabilities to function. This data is handled entirely on your phone and <strong>never leaves your device</strong>:</p>
+<h2>Device permissions &amp; local data (never uploaded)</h2>
+<p>Certain device features are processed strictly on your phone and <strong>never leave your device</strong>:</p>
 <ul>
-  <li><strong>Location (GPS):</strong> Processed live on your device solely to display your position and calculate campus routes. We do not collect, log, or transmit your location.</li>
-  <li><strong>Motion sensors:</strong> Gyroscope and orientation sensors are read live to rotate the 360&deg; panorama viewer. Sensor data is never recorded or sent anywhere.</li>
-  <li><strong>Timetable preferences:</strong> Saved strictly in your phone's local storage. Never uploaded.</li>
+  <li><strong>Location (GPS):</strong> Used only while viewing the campus map or active pedestrian navigation to show your live position and calculate walking routes. GPS coordinates are processed entirely on-device and are never collected, logged, or sent to any server.</li>
+  <li><strong>Motion sensors:</strong> Gyroscope and orientation sensors are read live to rotate the 360&deg; panorama viewer. Sensor data is never recorded or transmitted.</li>
+  <li><strong>Timetable &amp; app preferences:</strong> Saved locally on your device in app storage.</li>
 </ul>
 
-<h2>Data collection</h2>
-<p><strong>Privacy-first by design: Dubbodu does not collect, store, or track any personal user data.</strong> We believe campus utilities should be simple, reliable, and completely respectful of your privacy.</p>
+<h2>Data we collect &amp; why</h2>
+<p>Dubbodu collects only the account, device, and diagnostic information needed to verify access, deliver campus data securely, and prevent abuse. We never sell your data or run ads.</p>
 <ul>
-  <li><strong>Device &amp; account identification:</strong> To provide a smooth, reliable experience, secure app sessions, and prevent abuse, the app collects only necessary device and account identification IDs. These are strictly technical identifiers used for service integrity and authentication&mdash;they are never linked to your personal identity, real-world profile, or personal activity.</li>
-  <li><strong>Zero personal user data:</strong> We do not collect your name, phone number, contacts, email address, browsing habits, or private documents. Your personal information stays yours.</li>
-  <li><strong>No advertising or tracking SDKs:</strong> The app contains no third-party ad networks, tracking cookies, or commercial user profiling. We never monetize or sell any identifiers.</li>
-  <li><strong>Standard network delivery:</strong> When downloading public campus maps, bus timings, or panoramas, standard technical network requests are handled securely by Cloudflare CDN to deliver content swiftly to your device.</li>
+  <li><strong>Account information (Google Sign-In &amp; Firebase Authentication):</strong> When you sign in with Google, we collect your <strong>email address</strong>, <strong>display name</strong>, and <strong>Firebase User ID (<code>uid</code>)</strong>. This verifies campus/app access (including optional <code>@iisertvm.ac.in</code> domain verification when enabled), authenticates CDN requests, and prevents abuse.</li>
+  <li><strong>Device &amp; app identifiers:</strong> We collect your device's <strong>Android ID</strong>, <strong>Firebase Installation ID</strong>, Android OS version / SDK level, manufacturer / brand / model / device name, and app version/build code for compatibility diagnostics, session integrity, and device-level abuse/ban enforcement.</li>
+  <li><strong>Usage &amp; asset request diagnostics:</strong> The app records aggregated 24-hour CDN asset request counts (<code>request_count</code> per 24-hour window) to Firestore and logs diagnostic analytics events via <strong>Firebase Analytics</strong>. Analytics collection stays disabled until you accept the disclaimer and sign in.</li>
 </ul>
 
 <h2>What we never do</h2>
 <ul>
-  <li>Collect, store, or sell any personal user data</li>
-  <li>Show ads or use commercial advertising trackers</li>
-  <li>Track your personal activity over time or build behavioral user profiles</li>
-  <li>Link technical device or account IDs to your personal real-world identity</li>
+  <li>Sell, rent, or trade your data to anyone</li>
+  <li>Show third-party ads, use ad networks, or track you across other apps or websites</li>
+  <li>Upload or log your GPS location, contacts, phone number, or private files</li>
 </ul>
 
-<h2>Third parties</h2>
+<h2>Third-party services</h2>
 <ul>
-  <li><strong>Cloudflare</strong> &mdash; hosts and delivers public app assets (panoramas, map data). Processes standard technical network metadata (like IP address) to serve files.</li>
+  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Firebase Installations, Firebase Analytics) &amp; <strong>Google Play Services / Android Credential Manager</strong> &mdash; handles Google Sign-In, user/device records, remote app configuration, and diagnostic analytics.</li>
+  <li><strong>Cloudflare Workers &amp; R2</strong> &mdash; hosts and delivers campus maps, timetables, and 360&deg; panoramas over HTTPS; verifies your Firebase Auth token and device/account ban headers, and processes standard network metadata (such as IP address) to serve files.</li>
+  <li><strong>Open-Meteo</strong> &mdash; provides campus weather forecasts using fixed campus coordinates; no personal or user GPS data is transmitted.</li>
 </ul>
 
-<h2>Security</h2>
-<p>All network requests use HTTPS. The app's assets are encrypted, and cached panoramas on your device are stored securely. We apply reasonable measures to protect data and ensure service integrity.</p>
+<h2>Security &amp; retention</h2>
+<p>All network requests use HTTPS in transit. Account and device records in Firebase Authentication and Cloud Firestore are retained while your account remains active or as needed to maintain service security and abuse controls.</p>
 
-<h2>Your choices</h2>
+<h2>Your choices &amp; data deletion</h2>
 <ul>
+  <li><strong>Request account &amp; data deletion:</strong> Email <a href="mailto:ynandunavadeep45321@gmail.com">ynandunavadeep45321@gmail.com</a> from your registered address to request deletion of your Firebase Auth account and Firestore user/telemetry records.</li>
   <li><strong>Location:</strong> Revoke in <em>Settings &rarr; Apps &rarr; Dubbodu &rarr; Permissions</em>. Map and routing stop working; everything else still works.</li>
   <li><strong>Notifications:</strong> Revoke in <em>Settings &rarr; Apps &rarr; Dubbodu &rarr; Notifications</em>.</li>
-  <li><strong>Uninstall:</strong> Removes all locally stored data from your device.</li>
-  <li><strong>Contact:</strong> Contact us below if you have any questions.</li>
+  <li><strong>Uninstall:</strong> Removes all locally cached maps, preferences, and local session data from your device.</li>
 </ul>
 
 <h2>Changes</h2>
