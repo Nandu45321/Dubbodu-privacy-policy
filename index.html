@@ -28,7 +28,7 @@
 <main>
 
 <h1>Dubbodu &mdash; Privacy Policy</h1>
-<p class="meta">Effective date: 2 December 2026 &middot; Developer: Team Navishka</p>
+<p class="meta">Effective date: 8 December 2026 &middot; Developer: Team Navishka</p>
 
 <div class="warn">
   <strong>Unofficial app.</strong> Dubbodu is an independent, student-led project by Team Navishka. It is <em>not</em> an official app of IISER Thiruvananthapuram and is not affiliated with or endorsed by the institute.
@@ -52,6 +52,7 @@
   <li><strong>Account information (Google Sign-In &amp; Firebase Authentication):</strong> When you sign in with Google, we collect your <strong>email address</strong>, <strong>display name</strong>, and <strong>Firebase User ID (<code>uid</code>)</strong>. This verifies campus/app access (including optional <code>@iisertvm.ac.in</code> domain verification when enabled), authenticates CDN requests, and prevents abuse.</li>
   <li><strong>Device &amp; app identifiers:</strong> We collect your device's <strong>Android ID</strong>, <strong>Firebase Installation ID</strong>, Android OS version / SDK level, manufacturer / brand / model / device name, and app version/build code for compatibility diagnostics, session integrity, and device-level abuse/ban enforcement.</li>
   <li><strong>Usage &amp; asset request diagnostics:</strong> The app records aggregated 24-hour CDN asset request counts (<code>request_count</code> per 24-hour window) to Firestore and logs diagnostic analytics events via <strong>Firebase Analytics</strong>. Analytics collection stays disabled until you accept the disclaimer and sign in.</li>
+  <li><strong>Crash &amp; error diagnostics (Firebase Crashlytics):</strong> When you accept the disclaimer, <strong>Firebase Crashlytics</strong> collects crash reports, ANR traces, non-fatal error logs, app state breadcrumbs, device/OS version, and your opaque Firebase User ID (<code>uid</code>) to diagnose stability and loading failures. No email address, display name, or GPS coordinates are attached to crash reports.</li>
 </ul>
 
 <h2>What we never do</h2>
@@ -63,13 +64,13 @@
 
 <h2>Third-party services</h2>
 <ul>
-  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Firebase Installations, Firebase Analytics) &amp; <strong>Google Play Services / Android Credential Manager</strong> &mdash; handles Google Sign-In, user/device records, remote app configuration, and diagnostic analytics.</li>
+  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Firebase Installations, Firebase Analytics, Firebase Crashlytics) &amp; <strong>Google Play Services / Android Credential Manager</strong> &mdash; handles Google Sign-In, user/device records, remote app configuration, diagnostic analytics, and crash reporting.</li>
   <li><strong>Cloudflare Workers &amp; R2</strong> &mdash; hosts and delivers campus maps, timetables, and 360&deg; panoramas over HTTPS; verifies your Firebase Auth token and device/account ban headers, and processes standard network metadata (such as IP address) to serve files.</li>
   <li><strong>Open-Meteo</strong> &mdash; provides campus weather forecasts using fixed campus coordinates; no personal or user GPS data is transmitted.</li>
 </ul>
 
 <h2>Security &amp; retention</h2>
-<p>All network requests use HTTPS in transit. Account and device records in Firebase Authentication and Cloud Firestore are retained while your account remains active or as needed to maintain service security and abuse controls.</p>
+<p>All network requests use HTTPS in transit. Account and device records in Firebase Authentication and Cloud Firestore are retained while your account remains active or as needed to maintain service security and abuse controls. Crashlytics crash reports and diagnostic logs expire automatically on Firebase's retention schedule (typically 90 days).</p>
 
 <h2>Your choices &amp; data deletion</h2>
 <ul>
