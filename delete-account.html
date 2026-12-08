@@ -44,7 +44,7 @@
 <p>When a verified deletion request is completed, we permanently remove:</p>
 <ul>
   <li><strong>Firebase Authentication record:</strong> Your Google Sign-In link, Firebase User ID (<code>uid</code>), email address, and display name.</li>
-  <li><strong>Cloud Firestore profile &amp; device record (<code>users/{uid}</code>):</strong> Your UID, email, display name, Android ID, Firebase Installation ID, Android OS/SDK version, device manufacturer/model, and app version metadata.</li>
+  <li><strong>Cloud Firestore profile &amp; device record (<code>users/{uid}</code>):</strong> Your UID, email, display name, Android ID, Firebase Installation ID, Firebase Cloud Messaging (FCM) push token and notification topic preferences, Android OS/SDK version, device manufacturer/model, and app version metadata.</li>
   <li><strong>Usage diagnostics (<code>users/{uid}/daily_requests</code>):</strong> All stored 24-hour CDN request count records associated with your UID.</li>
 </ul>
 

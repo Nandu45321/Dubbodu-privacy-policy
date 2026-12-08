@@ -50,7 +50,8 @@
 <p>Dubbodu collects only the account, device, and diagnostic information needed to verify access, deliver campus data securely, and prevent abuse. We never sell your data or run ads.</p>
 <ul>
   <li><strong>Account information (Google Sign-In &amp; Firebase Authentication):</strong> When you sign in with Google, we collect your <strong>email address</strong>, <strong>display name</strong>, and <strong>Firebase User ID (<code>uid</code>)</strong>. This verifies campus/app access (including optional <code>@iisertvm.ac.in</code> domain verification when enabled), authenticates CDN requests, and prevents abuse.</li>
-  <li><strong>Device &amp; app identifiers:</strong> We collect your device's <strong>Android ID</strong>, <strong>Firebase Installation ID</strong>, Android OS version / SDK level, manufacturer / brand / model / device name, and app version/build code for compatibility diagnostics, session integrity, and device-level abuse/ban enforcement.</li>
+  <li><strong>Device &amp; app identifiers:</strong> We collect your device's <strong>Android ID</strong>, <strong>Firebase Installation ID</strong>, <strong>Firebase Cloud Messaging (FCM) push token</strong> (after consent), Android OS version / SDK level, manufacturer / brand / model / device name, and app version/build code for compatibility diagnostics, session integrity, push notification delivery, and device-level abuse/ban enforcement.</li>
+  <li><strong>Push notifications &amp; topic preferences (Firebase Cloud Messaging):</strong> When you accept the disclaimer, Dubbodu subscribes your device to campus notification topics (<code>all_users</code>, and toggleable preferences for <code>bus_alerts</code>, <code>mess_updates</code>, and <code>events</code>) and stores your FCM token and topic settings in Cloud Firestore under your user record so announcements reach your device.</li>
   <li><strong>Usage &amp; asset request diagnostics:</strong> The app records aggregated 24-hour CDN asset request counts (<code>request_count</code> per 24-hour window) to Firestore and logs diagnostic analytics events via <strong>Firebase Analytics</strong>. Analytics collection stays disabled until you accept the disclaimer and sign in.</li>
   <li><strong>Crash &amp; error diagnostics (Firebase Crashlytics):</strong> When you accept the disclaimer, <strong>Firebase Crashlytics</strong> collects crash reports, ANR traces, non-fatal error logs, app state breadcrumbs, device/OS version, and your opaque Firebase User ID (<code>uid</code>) to diagnose stability and loading failures. No email address, display name, or GPS coordinates are attached to crash reports.</li>
 </ul>
@@ -64,7 +65,7 @@
 
 <h2>Third-party services</h2>
 <ul>
-  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Firebase Installations, Firebase Analytics, Firebase Crashlytics) &amp; <strong>Google Play Services / Android Credential Manager</strong> &mdash; handles Google Sign-In, user/device records, remote app configuration, diagnostic analytics, and crash reporting.</li>
+  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Firebase Installations, Firebase Analytics, Firebase Crashlytics, Firebase Cloud Messaging) &amp; <strong>Google Play Services / Android Credential Manager</strong> &mdash; handles Google Sign-In, user/device records, remote app configuration, diagnostic analytics, crash reporting, and push notification delivery.</li>
   <li><strong>Cloudflare Workers &amp; R2</strong> &mdash; hosts and delivers campus maps, timetables, and 360&deg; panoramas over HTTPS; verifies your Firebase Auth token and device/account ban headers, and processes standard network metadata (such as IP address) to serve files.</li>
   <li><strong>Open-Meteo</strong> &mdash; provides campus weather forecasts using fixed campus coordinates; no personal or user GPS data is transmitted.</li>
 </ul>
@@ -76,7 +77,7 @@
 <ul>
   <li><strong>Request account &amp; data deletion:</strong> Follow the steps on our <a href="delete-account.html">Account &amp; Data Deletion page</a> or email <a href="mailto:teamnavishka@gmail.com">teamnavishka@gmail.com</a> from your registered address to request deletion of your Firebase Auth account and Firestore user/telemetry records.</li>
   <li><strong>Location:</strong> Revoke in <em>Settings &rarr; Apps &rarr; Dubbodu &rarr; Permissions</em>. Map and routing stop working; everything else still works.</li>
-  <li><strong>Notifications:</strong> Revoke in <em>Settings &rarr; Apps &rarr; Dubbodu &rarr; Notifications</em>.</li>
+  <li><strong>Notifications:</strong> Toggle specific topics (Bus Alerts, Mess Updates, Campus Events) inside Dubbodu <em>Settings</em>, or revoke all notifications in Android <em>Settings &rarr; Apps &rarr; Dubbodu &rarr; Notifications</em>.</li>
   <li><strong>Uninstall:</strong> Removes all locally cached maps, preferences, and local session data from your device.</li>
 </ul>
 
